@@ -7,8 +7,6 @@ We thank all in the open-source community, that over the past 6 years, have help
 
 # pipelinewise-target-snowflake
 
-[![PyPI version](https://badge.fury.io/py/pipelinewise-target-snowflake.svg)](https://badge.fury.io/py/pipelinewise-target-snowflake)
-[![PyPI - Python Version](https://img.shields.io/pypi/pyversions/pipelinewise-target-snowflake.svg)](https://pypi.org/project/pipelinewise-target-snowflake/)
 [![License: Apache2](https://img.shields.io/badge/License-Apache2-yellow.svg)](https://opensource.org/licenses/Apache-2.0)
 
 [Singer](https://www.singer.io/) target that loads data into Snowflake following the [Singer spec](https://github.com/singer-io/getting-started/blob/master/docs/SPEC.md).
@@ -23,7 +21,8 @@ If you want to run this [Singer Target](https://singer.io) independently please 
 
 ## Install
 
-First, make sure Python 3.7 or higher (including Python 3.12) is installed on your system or follow these
+First, make sure Python 3.12 or 3.13 is installed on your system, the versions CI tests (3.8 to 3.11 may work but
+are best effort), or follow these
 installation instructions for [Mac](http://docs.python-guide.org/en/latest/starting/install3/osx/) or
 [Ubuntu](https://www.digitalocean.com/community/tutorials/how-to-install-python-3-and-set-up-a-local-programming-environment-on-ubuntu-16-04).
 
@@ -31,7 +30,8 @@ It's recommended to use a virtualenv:
 
 ```bash
   python3 -m venv venv
-  pip install pipelinewise-target-snowflake
+  . venv/bin/activate
+  pip install git+https://github.com/gopuff/pipelinewise-target-snowflake.git@vX.Y.Z
 ```
 
 or
@@ -256,8 +256,9 @@ Full list of options in `config.json`:
 ### Releasing
 
 This fork is installed from git tags (`pip install git+https://github.com/gopuff/pipelinewise-target-snowflake.git@vX.Y.Z`),
-never from PyPI. Versions continue from upstream using semver: minor for behavior changes, patch for fixes. New tags
-use a `v` prefix, like the gopuff tap forks; `2.5.0` predates that.
+never from PyPI. Versions continue from upstream using semver: minor for behavior changes, patch for fixes. Tags use a
+`v` prefix, like the gopuff tap forks; `2.5.0` also exists as a bare tag on the same commit as `v2.5.0`. Only admins
+and `@gopuff/data-engineering` can push tags (the `release_tags` ruleset).
 
 1. In the PR with the change, bump `version` in `setup.py` and add a `CHANGELOG.md` entry.
 2. Merge once CI passes. CI runs pylint and unit tests only; run the integration tests locally against a dev
