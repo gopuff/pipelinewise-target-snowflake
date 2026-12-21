@@ -260,12 +260,14 @@ never from PyPI. Versions continue from upstream using semver: minor for behavio
 `v` prefix, like the gopuff tap forks; `2.5.0` also exists as a bare tag on the same commit as `v2.5.0`. Only admins
 and `@gopuff/data-engineering` can push tags (the `release_tags` ruleset).
 
-1. In the PR with the change, bump `version` in `setup.py` and add a `CHANGELOG.md` entry.
+1. In a PR that changes behavior or fixes a bug, bump `version` in `setup.py` and add a `CHANGELOG.md` entry. CI-, docs- or
+   metadata-only PRs leave `version` alone and add their entry under `Unreleased`; the next release renames that
+   heading to its version and date.
 2. Merge once CI passes. CI runs pylint and unit tests only; run the integration tests locally against a dev
    Snowflake account for changes to loading or SQL.
-3. Tag the merge commit and push the tag:
+3. Tag the squash commit on `master` and push the tag:
 ```
-  git tag -a vX.Y.Z -m "<summary>" <merge commit>
+  git tag -a vX.Y.Z -m "<summary>" <squash commit>
   git push origin vX.Y.Z
 ```
 
