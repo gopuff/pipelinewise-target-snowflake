@@ -1,3 +1,14 @@
+Unreleased
+-------------------
+
+*Changes*
+- CI runs pylint and unit tests on Python 3.12 and 3.13, on current actions. The integration job is removed: this
+  repo has no Snowflake credentials, so it only ever skipped.
+- Remove the PyPI publish workflow; this fork is installed from git tags.
+- CODEOWNERS: `@gopuff/data-engineering` owns every file, replacing upstream's `@transferwise/analytics-platform`.
+- Python 3.12 and 3.13 are tested; 3.8 to 3.11 are best effort.
+- `setup.py` author and URL point at the gopuff fork.
+
 2.5.0 (2026-07-27)
 -------------------
 
